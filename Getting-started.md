@@ -82,16 +82,15 @@ in this tutorial. To begin the introduction to GTK, the output of the simplest p
 ![Simple Window](https://github.com/crategus/cl-cffi-gtk3/blob/master/doc/image/window-simple.png "Simple Window")
 
 The program creates a 200 x 200 pixel window. In this case the window has the default title "sbcl". The
-window can be sized and moved. First in <xref linkend="example-window-simple-c"/> the C program of the
+window can be sized and moved. First in [Simple Window in C](#simple-window-in-c) the C program of the
 <ulink url="http://developer.gnome.org/gtk3/3.14/gtk-getting-started.html#id-1.2.3.3"> GTK 3 Reference
 Manual (Version 3.14)</ulink> is presented to show the close connection between the C library and the
 implementation of the Lisp binding. The code of the Lisp program is shown in
 <xref linkend="example-window-simple"/>.
 
+#### Simple window in C
 
-   <example id="example-window-simple-c">
-    <title>Simple window in C</title>
-    <programlisting>
+```
 #include &lt;gtk/gtk.h>
 
 int main (int argc, char *argv[])
@@ -110,52 +109,61 @@ int main (int argc, char *argv[])
 
   return 0;
 }
-    </programlisting>
-   </example>
-   <example id="example-window-simple">
-    <title>Simple Window in Lisp</title>
-    <programlisting xmlns:xi="http://www.w3.org/2001/XInclude">
-<xi:include href="../demo/gtk-example/window-simple.lisp" parse="text"/>
-    </programlisting>
-   </example>
+```
 
-   <para>
-    The examples of this tutorial are defined in the package <code>:gtk-example</code>. The package
-    <code>:gtk-example</code> includes the symbols from the packages <code>:gtk</code> for GTK,
-    <code>:gdk</code> for GDK, <code>:gdk-pixbuf</code> for GDK-Pixbuf, <code>:gobject</code> for GObject,
-    <code>:glib</code> for GLib, <code>:gio</code> for GIO, <code>:pango</code> for Pango, and
-    <code>:cairo</code> for Cairo. Most of the symbols of the included packages are not needed for the first
-    simple examples, but we include all packages so later no symbol is missing.
-   </para>
-   <para>
-    You can load this package on the Lisp prompt and execute the examples of this tutorial. You can start the
-    first example the following way:
-   </para>
-   <programlisting>
-* (asdf:load-system :gtk-example)
+#### Simple Window in Lisp
+
+```
+;;;; Example Simple Window - 2022-12-22
+;;;;
+;;;; This example shows a very simple window. The program creates a 200 x 200
+;;;; pixel window. In this case the window has the default title "sbcl". The
+;;;; window can be sized and moved.
+
+(in-package :gtk3-example)
+
+(defun example-window-simple-demo (&optional application)
+  (within-main-loop
+    (let (;; Create a toplevel window.
+          (window (gtk:window-new :toplevel)))
+      ;; Add the window to the list of windows of the application
+      (when application
+        (setf (gtk:window-application window) application))
+      ;; Signal handler for the window to handle the signal "destroy".
+      (g:signal-connect window "destroy"
+                        (lambda (widget)
+                          (declare (ignore widget))
+                          (leave-gtk-main)))
+      ;; Show the window.
+      (gtk:widget-show-all window))))
+```
+
+The examples of this tutorial are defined in the `gtk3-example` package. You can load this package on the Lisp prompt and execute the examples of this tutorial. You can start the first example the following way:
+
+```
+* (asdf:load-system :gtk3-example)
 T
-* (gtk-example:example-window-simple)
+* (gtk3-example:example-window-simple)
 #&lt;SB-THREAD:THREAD "cl-cffi-gtk main thread" RUNNING {10040EEB83}&gt;
 1
 *
-   </programlisting>
-   <para>
-    The macro &within-main-loop; is a wrapper around a GTK program. The functionality of the macro corresponds
-    to the C functions <code>gtk_init()</code> and <code>gtk_main()</code> which initialize and start a GTK
-    program. Both functions have corresponding Lisp functions. The function <code>gtk_main()</code> is
-    exported as the Lisp function &gtk-main;. The corresponding Lisp function to <code>gtk_init()</code> is
-    called internally when loading the library, but is not exported.
-   </para>
-   <para>
-    Already in this simple example, a signal is connected to the created window. More about signals and
-    callback functions follows in <xref linkend="Introduction_to_Signals_and_Callbacks"/>. The "destroy"
-    signal is emitted when the user quits the window. The function &g-signal-connect; connects a Lisp
-    lambda function to this signal, which calls the function &leave-gtk-main; to destroy the GTK main loop.
-    Like the macro &within-main-loop; the function &leave-gtk-main; is special for the Lisp binding. It calls
-    internally the C function <code>gtk_main_quit()</code>, but does some extra work to finish the Lisp
-    program.
-   </para>
-   <para>
+```
+
+The macro [`gtk:within-main-loop`](http://crategus.com/books/cl-cffi-gtk/pages/gtk_fun_within-main-loop.html) 
+is a wrapper around a GTK program. The functionality of the macro corresponds
+to the C functions `gtk_init()` and `gtk_main()` which initialize and start a GTK
+program. Both functions have corresponding Lisp functions. The function `gtk_main()` is
+exported as the Lisp [`gtk:main`](http://crategus.com/books/cl-cffi-gtk/pages/gtk_fun_gtk-main.html) function. 
+The corresponding Lisp function to `gtk_init()` is called internally when loading the library, but is not exported.
+
+Already in this simple example, a signal is connected to the created window. More about signals and
+callback functions follows in <xref linkend="Introduction_to_Signals_and_Callbacks"/>. The "destroy"
+signal is emitted when the user quits the window. The function &g-signal-connect; connects a Lisp
+lambda function to this signal, which calls the function &leave-gtk-main; to destroy the GTK main loop.
+Like the macro &within-main-loop; the function &leave-gtk-main; is special for the Lisp binding. It calls
+internally the C function <code>gtk_main_quit()</code>, but does some extra work to finish the Lisp
+program.
+
     Only two further functions are needed in this simple example. The window is created with the function
     &gtk-window-new;. The keyword <code>:toplevel</code> tells GTK to create a toplevel window. The second
     function &gtk-widget-show-all; displays the new window.
