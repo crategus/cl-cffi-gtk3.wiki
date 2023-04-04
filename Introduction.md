@@ -1,20 +1,21 @@
-  # Introduction
+# Introduction
 
 The <code>cl-cffi-gtk3</code> library is a Lisp binding to GTK (GIMP Toolkit) which is a library for
 creating graphical user interfaces. GTK is licensed using the LGPL which has been adopted for the
 <code>cl-cffi-gtk3</code> library with a preamble that clarifies the terms for use with Lisp programs and
 is referred as the LLGPL.
 
-   This work is based on the <code>cl-gtk2</code> library which has been developed by Kalyanov Dmitry and
-   already is a fairly complete Lisp binding to GTK. The focus of the <code>cl-cffi-gtk</code> library is
-   to document the Lisp library much more complete and to do the implementation as consistent as possible.
-   Most information about GTK can be gained by reading the C documentation. Therefore, the C documentation
-   from <ulink url="https://developer.gnome.org/gtk3/stable/">GTK 3 Reference Manual</ulink> is included
-   into the Lisp files as an API documentation to document the Lisp binding to the GTK library. This way the
-   calling conventions are easier to determine and missing functionality is easier to detect. The Lisp API
-   documentation is available online at <ulink url="http://crategus.com/books/cl-cffi-gtk">
-   cl-cffi-gtk API documentation</ulink>.
-  </para>
+This work is based on the <code>cl-gtk2</code> library which has been developed by Kalyanov Dmitry and
+already is a fairly complete Lisp binding to GTK. The focus of the <code>cl-cffi-gtk3</code> library is
+to document the Lisp library much more complete and to do the implementation as consistent as possible.
+Most information about GTK can be gained by reading the C documentation. Therefore, the C documentation
+from <ulink url="https://developer.gnome.org/gtk3/stable/">GTK 3 Reference Manual</ulink> is included
+into the Lisp files as an API documentation to document the Lisp binding to the GTK library. This way the
+calling conventions are easier to determine and missing functionality is easier to detect. The Lisp API
+documentation is available online at <ulink url="http://crategus.com/books/cl-cffi-gtk3">
+cl-cffi-gtk3 API documentation</ulink>.
+
+
   <para>
    The GTK library is called the GIMP toolkit because GTK was originally written for developing the GNU
    Image Manipulation Program (GIMP), but GTK has now been used in a large number of software projects,
