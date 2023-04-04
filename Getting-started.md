@@ -117,6 +117,8 @@ Lisp implementation version: 2.0.6.debian
    in this tutorial. To begin the introduction to GTK, the output of the simplest program possible is shown
    in <xref linkend="figure-window-simple"/>.
 
+   ![Simple Window](/doc/image/window-simple.png)
+
    <figure id="figure-window-simple">
     <title>Simple Window</title>
     <mediaobject>
