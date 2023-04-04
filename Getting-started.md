@@ -29,32 +29,28 @@ The `cl-cffi-gtk` library depends further on the following libraries:
   Common Lisp.
   See [common-lisp.net/project/cffi/](http://common-lisp.net/project/cffi/).
 
-  **Warning:** Yout must use the version 0.11.2 or newer of the CFFI library.
-  Older versions of CFFI are no longer compatible with the implementation of <code>cl-cffi-gtk</code>.
+  **Warning:** Yout must use the version 0.22.0 or newer of the CFFI library.
+  Older versions of CFFI are no longer compatible with the implementation of the `cl-cffi-gtk3` library.
 
 * Trivial-Garbage
 
   provides a portable API to finalizers, weak hash-tables and weak pointers on all major CL
-  implementations. See <ulink url="http://common-lisp.net/project/trivial-garbage/">
-  common-lisp.net/project/trivial-garbage</ulink>.
+  implementations. See [common-lisp.net/project/trivial-garbage/](http://common-lisp.net/project/trivial-garbage/).
 
 * Iterate
 
   is a lispy and extensible replacement for the LOOP macro.
-  See <ulink url="http://common-lisp.net/project/iterate/">common-lisp.net/project/iterate/</ulink>.
+  See [common-lisp.net/project/iterate/](http://common-lisp.net/project/iterate/).
 
 * Bordeaux-Threads
 
   lets you write multi-threaded applications in a portable way.
-  See <ulink url="http://common-lisp.net/project/bordeaux-threads/">
-  common-lisp.net/project/bordeaux-threads/</ulink>.
+  See [common-lisp.net/project/bordeaux-threads/](http://common-lisp.net/project/bordeaux-threads/).
 
 * Closer-MOP
 
   Closer to MOP is a compatibility layer that rectifies many of the absent or incorrect MOP features as
-  detected by MOP Feature Tests. See
-  <ulink url="http://common-lisp.net/project/closer/closer-mop.html">
-  common-lisp.net/project/closer/closer-mop.html</ulink>.
+  detected by MOP Feature Tests. See [common-lisp.net/project/closer/closer-mop.html](http://common-lisp.net/project/closer/closer-mop.html)
 
 Information about the installation can be obtained with the [gtk:cl-cffi-gtk-build-info](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_cl-cffi-gtk-build-info.html) function. This is an
 example for the output, when calling the function from the Lisp prompt after loading the library:
@@ -80,24 +76,17 @@ Lisp implementation version: 2.0.6.debian
 
 ## Simple Window
 
-   The `cl-cffi-gtk3` source distribution contains the complete source to all of the examples used
-   in this tutorial. To begin the introduction to GTK, the output of the simplest program possible is shown
-   in <xref linkend="figure-window-simple"/>.
+The `cl-cffi-gtk3` source distribution contains the complete source to all of the examples used
+in this tutorial. To begin the introduction to GTK, the output of the simplest program possible is shown:
 
-   ![Simple Window](https://github.com/crategus/cl-cffi-gtk3/blob/master/doc/image/window-simple.png "Simple Window")
+![Simple Window](https://github.com/crategus/cl-cffi-gtk3/blob/master/doc/image/window-simple.png "Simple Window")
 
-<figure>
-  <img src="https://github.com/crategus/cl-cffi-gtk3/blob/master/doc/image/window-simple.png"
-       alt="Simple Window">
-  <figcaption>Simple Window</figcaption>
-</figure>
-
-    The program creates a 200 x 200 pixel window. In this case the window has the default title "sbcl". The
-    window can be sized and moved. First in <xref linkend="example-window-simple-c"/> the C program of the
-    <ulink url="http://developer.gnome.org/gtk3/3.14/gtk-getting-started.html#id-1.2.3.3"> GTK 3 Reference
-    Manual (Version 3.14)</ulink> is presented to show the close connection between the C library and the
-    implementation of the Lisp binding. The code of the Lisp program is shown in
-    <xref linkend="example-window-simple"/>.
+The program creates a 200 x 200 pixel window. In this case the window has the default title "sbcl". The
+window can be sized and moved. First in <xref linkend="example-window-simple-c"/> the C program of the
+<ulink url="http://developer.gnome.org/gtk3/3.14/gtk-getting-started.html#id-1.2.3.3"> GTK 3 Reference
+Manual (Version 3.14)</ulink> is presented to show the close connection between the C library and the
+implementation of the Lisp binding. The code of the Lisp program is shown in
+<xref linkend="example-window-simple"/>.
 
 
    <example id="example-window-simple-c">
