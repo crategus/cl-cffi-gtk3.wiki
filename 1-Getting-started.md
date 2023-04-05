@@ -1,17 +1,17 @@
 ## Installation
 
-The first thing to do is to download the `cl-cffi-gtk3` source and to install it. The latest
-version is available from the repository at [github.com/crategus/cl-cffi-gtk3](https://github.com/crategus/cl-cffi-gtk3). 
-The `cl-cffi-gtk3` library is ASDF installable and can be loaded with the command `(asdf:load-system :cl-cffi-gtk3)` 
-from the Lisp prompt. The library is developed with the Lisp SBCL 2.1 on a Linux system and GTK 3.24.
-The library compiles and the demos run with Windows 10.
+The first thing to do is to download the `cl-cffi-gtk3` source and to install it. The latest version is available from 
+the repository at [github.com/crategus/cl-cffi-gtk3](https://github.com/crategus/cl-cffi-gtk3). The `cl-cffi-gtk3` 
+library is ASDF installable and can be loaded with the command `(asdf:load-system :cl-cffi-gtk3)` from the Lisp prompt. 
+The library is developed with the Lisp SBCL 2.1 on a Linux system and GTK 3.24. The library compiles and the demos run 
+with Windows 10.
 
 The minimum version requirements are GTK 3.24 and GLIB 2.56.
 
-The `cl-cffi-gtk3` library depends on the `cl-cffi-glib`, `cl-cffi-gdk-pixbuf`, `cl-cffi-pango`, and `cl-cffi-cairo` libraries. 
-The libraries are available for download at [Github Crategus](https://github.com/crategus). These libraries provide the Lisp 
-bindings to the GLib, GObject, GIO, GdkPixbuf, Pango, and Cairo libraries. The libraries can be loaded separately with the 
-following commands:
+The `cl-cffi-gtk3` library depends on the `cl-cffi-glib`, `cl-cffi-gdk-pixbuf`, `cl-cffi-pango`, and `cl-cffi-cairo` 
+libraries. The libraries are available for download at [Github Crategus](https://github.com/crategus). These libraries 
+provide the Lisp bindings to the GLib, GObject, GIO, GdkPixbuf, Pango, and Cairo libraries. The libraries can be loaded 
+separately with the following commands:
 
 ```
    (asdf:load-system :cl-cffi-glib)
@@ -20,24 +20,23 @@ following commands:
    (asdf:load-system :cl-cffi-cairo)
 ```
 
-Please consult the ASDF documentation which is available at
-[common-lisp.net/project/asdf/](http://common-lisp.net/project/asdf/)
-for configuring ASDF to find your systems.
+Please consult the ASDF documentation which is available at 
+[common-lisp.net/project/asdf/](http://common-lisp.net/project/asdf/) for configuring ASDF to find your systems.
 
 The `cl-cffi-gtk3` library depends further on the following libraries:
 
 * CFFI
 
-  The Common Foreign Function Interface, purports to be a portable foreign function interface for
-  Common Lisp. See [common-lisp.net/project/cffi/](http://common-lisp.net/project/cffi/).
+  The Common Foreign Function Interface, purports to be a portable foreign function interface for Common Lisp. 
+  See [common-lisp.net/project/cffi/](http://common-lisp.net/project/cffi/).
 
-  **Warning:** Yout must use the version 0.22.0 or newer of the CFFI library.
-  Older versions of CFFI are no longer compatible with the implementation of the `cl-cffi-gtk3` library.
+  **Warning:** Yout must use the version 0.22.0 or newer of the CFFI library. Older versions of CFFI are no longer 
+  compatible with the implementation of the `cl-cffi-gtk3` library.
 
 * Trivial-Garbage
 
-  Provides a portable API to finalizers, weak hash-tables and weak pointers on all major CL
-  implementations. See [common-lisp.net/project/trivial-garbage/](http://common-lisp.net/project/trivial-garbage/).
+  Provides a portable API to finalizers, weak hash-tables and weak pointers on all major CL implementations. 
+  See [common-lisp.net/project/trivial-garbage/](http://common-lisp.net/project/trivial-garbage/).
 
 * Iterate
 
@@ -51,11 +50,13 @@ The `cl-cffi-gtk3` library depends further on the following libraries:
 
 * Closer-MOP
 
-  Closer to MOP is a compatibility layer that rectifies many of the absent or incorrect MOP features as
-  detected by MOP Feature Tests. See [common-lisp.net/project/closer/closer-mop.html](http://common-lisp.net/project/closer/closer-mop.html)
+  Closer to MOP is a compatibility layer that rectifies many of the absent or incorrect MOP features as detected by MOP 
+  Feature Tests. 
+  See [common-lisp.net/project/closer/closer-mop.html](http://common-lisp.net/project/closer/closer-mop.html)
 
-Information about the installation can be obtained with the [gtk:cl-cffi-gtk-build-info](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_cl-cffi-gtk-build-info.html) function. This is an example for the output, when calling the function from the Lisp 
-prompt after loading the library:
+Information about the installation can be obtained with the 
+[gtk:cl-cffi-gtk-build-info](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_cl-cffi-gtk-build-info.html) 
+function. This is an example for the output, when calling the function from the Lisp prompt after loading the library:
 
 ```
 * (gtk:cl-cffi-gtk-build-info)
