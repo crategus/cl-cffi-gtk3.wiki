@@ -193,7 +193,7 @@ properties of the [`gtk:widget`](https://crategus.com/books/cl-cffi-gtk3/pages/g
 [`gtk:container`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_class_container.html), and
 [`gtk:bin`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_class_bin.html) classes.
 
-![Getting Started](https://github.com/crategus/cl-cffi-gtk3/blob/master/doc/image/gettin-started.png "Getting Started")
+![Getting Started](https://github.com/crategus/cl-cffi-gtk3/blob/master/doc/image/getting-started.png "Getting Started")
 
 In [Example Getting Started](#example-getting-started) the
 [`type`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_class_window.html#gtk_slot_window-type) property with the 
@@ -293,6 +293,6 @@ That is, for example, to get the
 property of a [`gtk:window`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_class_window.html) class use the
 [`gtk:window-title`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_window-title.html) slot access function and
 to set the title use the 
-`(setf ` [`gtk:window-title`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_window-title.html)`)`
+`(setf `[`gtk:window-title`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_window-title.html)`)`
 slot access function.
 
