@@ -3,48 +3,50 @@
 The first thing to do is to download the `cl-cffi-gtk3` source and to install it. The latest
 version is available from the repository at [github.com/crategus/cl-cffi-gtk3](https://github.com/crategus/cl-cffi-gtk3). 
 The `cl-cffi-gtk3` library is ASDF installable and can be loaded with the command `(asdf:load-system :cl-cffi-gtk3)` 
-from the Lisp prompt. The library is developed with the Lisp SBCL 2.0 on a Linux system and GTK 3.24. Furthermore, 
-the library runs successfully with Clozure Common Lisp and CLISP on Linux. The library compiles and the demos run with
-Windows 10.
+from the Lisp prompt. The library is developed with the Lisp SBCL 2.1 on a Linux system and GTK 3.24.
+The library compiles and the demos run with Windows 10.
 
-The minimum version requirements are GTK 3.24 and GLIB 2.48.
+The minimum version requirements are GTK 3.24 and GLIB 2.56.
 
-GTK depends on the libraries GLib, GObject, GDK, GDK-Pixbuf, GIO, Pango, and Cairo. These libraries
-can be loaded separately with the following commands:
+The `cl-cffi-gtk3` library depends on the `cl-cffi-glib`, `cl-cffi-gdk-pixbuf`, `cl-cffi-pango`, and `cl-cffi-cairo` libraries. 
+The libraries are available for download at [Github Crategus](https://github.com/crategus). These libraries provide the Lisp 
+bindings to the GLib, GObject, GIO, GdkPixbuf, Pango, and Cairo libraries. The libraries can be loaded separately with the 
+following commands:
+
 ```
-   (asdf:load-system 'cl-cffi-glib)
-   (asdf:load-system 'cl-cffi-gdk-pixbuf)
-   (asdf:load-system 'cl-cffi-pango)
-   (asdf:load-system 'cl-cffi-cairo)
+   (asdf:load-system :cl-cffi-glib)
+   (asdf:load-system :cl-cffi-gdk-pixbuf)
+   (asdf:load-system :cl-cffi-pango)
+   (asdf:load-system :cl-cffi-cairo)
 ```
+
 Please consult the ASDF documentation which is available at
 [common-lisp.net/project/asdf/](http://common-lisp.net/project/asdf/)
 for configuring ASDF to find your systems.
 
-The `cl-cffi-gtk` library depends further on the following libraries:
+The `cl-cffi-gtk3` library depends further on the following libraries:
 
 * CFFI
 
-  the Common Foreign Function Interface, purports to be a portable foreign function interface for
-  Common Lisp.
-  See [common-lisp.net/project/cffi/](http://common-lisp.net/project/cffi/).
+  The Common Foreign Function Interface, purports to be a portable foreign function interface for
+  Common Lisp. See [common-lisp.net/project/cffi/](http://common-lisp.net/project/cffi/).
 
   **Warning:** Yout must use the version 0.22.0 or newer of the CFFI library.
   Older versions of CFFI are no longer compatible with the implementation of the `cl-cffi-gtk3` library.
 
 * Trivial-Garbage
 
-  provides a portable API to finalizers, weak hash-tables and weak pointers on all major CL
+  Provides a portable API to finalizers, weak hash-tables and weak pointers on all major CL
   implementations. See [common-lisp.net/project/trivial-garbage/](http://common-lisp.net/project/trivial-garbage/).
 
 * Iterate
 
-  is a lispy and extensible replacement for the LOOP macro.
+  Is a lispy and extensible replacement for the LOOP macro.
   See [common-lisp.net/project/iterate/](http://common-lisp.net/project/iterate/).
 
 * Bordeaux-Threads
 
-  lets you write multi-threaded applications in a portable way.
+  Lets you write multi-threaded applications in a portable way.
   See [common-lisp.net/project/bordeaux-threads/](http://common-lisp.net/project/bordeaux-threads/).
 
 * Closer-MOP
@@ -52,27 +54,26 @@ The `cl-cffi-gtk` library depends further on the following libraries:
   Closer to MOP is a compatibility layer that rectifies many of the absent or incorrect MOP features as
   detected by MOP Feature Tests. See [common-lisp.net/project/closer/closer-mop.html](http://common-lisp.net/project/closer/closer-mop.html)
 
-Information about the installation can be obtained with the [gtk:cl-cffi-gtk-build-info](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_cl-cffi-gtk-build-info.html) function. This is an
-example for the output, when calling the function from the Lisp prompt after loading the library:
+Information about the installation can be obtained with the [gtk:cl-cffi-gtk-build-info](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_cl-cffi-gtk-build-info.html) function. This is an example for the output, when calling the function from the Lisp 
+prompt after loading the library:
 
 ```
-* (cl-cffi-gtk-build-info)
+* (gtk:cl-cffi-gtk-build-info)
 
-cl-cffi-gtk version: 1.0.0
-cl-cffi-gtk build date: 21:37 5/12/2021
-GTK version: 3.24.23
-GLIB version: 2.66.1
-GDK-Pixbuf version: 2.40.0
-Pango version: 1.46.2
+cl-cffi-gtk3 version: 0.1.0
+cl-cffi-gtk3 build date: 13:4 4/5/2023
+GTK version: 3.24.33
+GLIB version: 2.72.4
+GDK-Pixbuf version: 2.42.8
+Pango version: 1.50.6
 Cairo version: 1.16.0
 Machine type: X86-64
-Machine version: Intel(R) Core(TM) i5-4210U CPU @ 1.70GHz
+Machine version: Intel(R) Core(TM) i5-5200U CPU @ 2.20GHz
 Software type: Linux
-Software version: 5.8.0-50-generic
+Software version: 5.19.0-38-generic
 Lisp implementation type: SBCL
-Lisp implementation version: 2.0.6.debian
+Lisp implementation version: 2.1.11.debian
 ```
-
 
 ## Simple Window
 
@@ -83,21 +84,19 @@ in this tutorial. To begin the introduction to GTK, the output of the simplest p
 
 The program creates a 200 x 200 pixel window. In this case the window has the default title "sbcl". The
 window can be sized and moved. First in [Simple Window in C](#simple-window-in-c) the C program of the
-<ulink url="http://developer.gnome.org/gtk3/3.14/gtk-getting-started.html#id-1.2.3.3"> GTK 3 Reference
-Manual (Version 3.14)</ulink> is presented to show the close connection between the C library and the
-implementation of the Lisp binding. The code of the Lisp program is shown in
-<xref linkend="example-window-simple"/>.
+GTK 3 Reference Manual (Version 3.14) is presented to show the close connection between the C library and the
+implementation of the Lisp binding. The code of the Lisp program is shown in [Simple Window in Lisp](#simple-window-in-lisp).
 
 #### Simple window in C
 
 ```
-#include &lt;gtk/gtk.h>
+#include <gtk/gtk.h>
 
 int main (int argc, char *argv[])
 {
   GtkWidget *window;
 
-  gtk_init (&amp;argc, &amp;argv);
+  gtk_init (&argc, &argv);
 
   window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
 
