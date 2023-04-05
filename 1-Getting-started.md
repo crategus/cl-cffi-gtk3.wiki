@@ -113,7 +113,7 @@ int main (int argc, char *argv[])
 #### Simple Window in Lisp
 
 ```
-;;;; Example Simple Window - 2022-12-22
+;;;; Example Simple Window - 2023-4-5
 ;;;;
 ;;;; This example shows a very simple window. The program creates a 200 x 200
 ;;;; pixel window. In this case the window has the default title "sbcl". The
@@ -121,18 +121,15 @@ int main (int argc, char *argv[])
 
 (in-package :gtk3-example)
 
-(defun example-window-simple-demo (&optional application)
-  (within-main-loop
+(defun example-window-simple ()
+  (gtk:within-main-loop
     (let (;; Create a toplevel window.
           (window (gtk:window-new :toplevel)))
-      ;; Add the window to the list of windows of the application
-      (when application
-        (setf (gtk:window-application window) application))
       ;; Signal handler for the window to handle the signal "destroy".
       (g:signal-connect window "destroy"
                         (lambda (widget)
                           (declare (ignore widget))
-                          (leave-gtk-main)))
+                          (gtk:leave-gtk-main)))
       ;; Show the window.
       (gtk:widget-show-all window))))
 ```
@@ -143,37 +140,31 @@ The examples of this tutorial are defined in the `gtk3-example` package. You can
 * (asdf:load-system :gtk3-example)
 T
 * (gtk3-example:example-window-simple)
-#&lt;SB-THREAD:THREAD "cl-cffi-gtk main thread" RUNNING {10040EEB83}&gt;
+#<SB-THREAD:THREAD "cl-cffi-gtk main thread" RUNNING {100726C003}>
 1
-*
 ```
 
-The macro [`gtk:within-main-loop`](http://crategus.com/books/cl-cffi-gtk/pages/gtk_fun_within-main-loop.html) 
-is a wrapper around a GTK program. The functionality of the macro corresponds
+The [`gtk:within-main-loop`](http://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_within-main-loop.html) 
+macro is a wrapper around a GTK program. The functionality of the macro corresponds
 to the C functions `gtk_init()` and `gtk_main()` which initialize and start a GTK
 program. Both functions have corresponding Lisp functions. The function `gtk_main()` is
-exported as the Lisp [`gtk:main`](http://crategus.com/books/cl-cffi-gtk/pages/gtk_fun_gtk-main.html) function. 
+exported as the Lisp [`gtk:main`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_main.html) function.
 The corresponding Lisp function to `gtk_init()` is called internally when loading the library, but is not exported.
 
 Already in this simple example, a signal is connected to the created window. More about signals and
-callback functions follows in <xref linkend="Introduction_to_Signals_and_Callbacks"/>. The "destroy"
-signal is emitted when the user quits the window. The function &g-signal-connect; connects a Lisp
-lambda function to this signal, which calls the function &leave-gtk-main; to destroy the GTK main loop.
-Like the macro &within-main-loop; the function &leave-gtk-main; is special for the Lisp binding. It calls
-internally the C function <code>gtk_main_quit()</code>, but does some extra work to finish the Lisp
-program.
+callback functions follows in [Introduction to Signal and Callbacks](#introduction-to-signals-and-callbacks). 
+The "destroy" signal is emitted when the user quits the window. The [`g:signal-connect`](https://crategus.com/books/cl-cffi-gtk3/pages/gobject_fun_signal-connect.html) function connects a Lisp lambda function to this signal, which calls the 
+[`gtk:leave-gtk-main`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_leave-gtk-main.html) function
+to destroy the GTK main loop. Like the [`gtk:within-main-loop`](http://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_within-main-loop.html) macro the [`gtk:leave-gtk-main`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_leave-gtk-main.html) function is special for the Lisp 
+binding. It calls internally the C function `gtk_main_quit()`, but does some extra work to finish the Lisp program.
 
-    Only two further functions are needed in this simple example. The window is created with the function
-    &gtk-window-new;. The keyword <code>:toplevel</code> tells GTK to create a toplevel window. The second
-    function &gtk-widget-show-all; displays the new window.
-   </para>
-   <para>
-    In addition to the function &gtk-widget-show-all; the function &gtk-widget-show; is available. It only
-    displays the widget, which is the argument to the function. The function &gtk-widget-show-all; displays
-    the window and all the child widgets it contains. For the first simple window, this makes no difference,
-    because the window has no child widgets.
-   </para>
-  </section>
+Only two further functions are needed in this simple example. The window is created with the
+[`gtk:window-new`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_window-new.html) function. The keyword `:toplevel` 
+tells GTK to create a toplevel window. The second [`gtk:widget-show-all`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_widget-show-all.html) function displays the new window.
 
+In addition to the [`gtk:widget-show-all`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_widget-show-all.html) function
+the [`gtk:widget-show`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_widget-show.html) function is available. It only
+displays the widget, which is the argument to the function. The [`gtk:widget-show-all`](https://crategus.com/books/cl-cffi-gtk3/pages/gtk_fun_widget-show-all.html) function displays the window and all the child widgets it contains. For the first simple window, 
+this makes no difference, because the window has no child widgets.
 
 ## More about the Lisp binding to GTK
